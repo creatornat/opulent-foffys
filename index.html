@@ -64,8 +64,8 @@
     }
 
     .brand-logo-circle {
-      width: 92px;
-      height: 92px;
+      width: 96px;
+      height: 96px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
@@ -82,7 +82,7 @@
     }
 
     .brand-text h1 {
-      font-size: 1.35rem;
+      font-size: 1.38rem;
       font-weight: 800;
       color: var(--ink);
     }
@@ -139,7 +139,7 @@
     .controls {
       display: flex;
       flex-direction: column;
-      gap: 12px;
+      gap: 10px;
       margin-bottom: 20px;
     }
 
@@ -158,12 +158,17 @@
       border-color: var(--accent);
     }
 
-    .categories {
+    .categories,
+    .subcategories {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 4px;
       scrollbar-width: thin;
+    }
+
+    .subcategories:empty {
+      display: none;
     }
 
     .cat-btn {
@@ -173,7 +178,7 @@
       border-radius: 999px;
       padding: 7px 14px;
       font-size: 0.85rem;
-      font-weight: 600;
+      font-weight: 700;
       white-space: nowrap;
       cursor: pointer;
     }
@@ -182,6 +187,24 @@
       background: var(--accent);
       color: #fff;
       border-color: var(--accent);
+    }
+
+    .sub-btn {
+      background: var(--surface-soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 5px 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .sub-btn.active {
+      background: var(--accent-dark);
+      color: #fff;
+      border-color: var(--accent-dark);
     }
 
     .grid {
@@ -428,3 +451,477 @@
       padding: 12px 16px;
       font-size: 0.96rem;
       font-weight: 800;
+      cursor: pointer;
+    }
+
+    .wa-btn:hover {
+      background: #178a42;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-logo-circle">
+          <img
+            src="logo oF.png"
+            alt="Logo Opulent Foffys"
+            onerror="this.src='https://static.wixstatic.com/media/66a81b_a98135d6df1d4ca6b93c8250079445bc.svg';"
+          />
+        </div>
+        <div class="brand-text">
+          <h1 id="storeTitle">Opulent Foffys</h1>
+          <p>Canetas, papelaria fofa e presentes especiais</p>
+        </div>
+      </div>
+      <button class="cart-btn" id="openCartBtn" type="button">
+        Sacolinha (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="controls">
+      <input
+        type="search"
+        id="searchInput"
+        class="search-input"
+        placeholder="Buscar caneta, caderno, vela, maquiagem, presente..."
+      />
+      <div class="categories" id="categoryBar"></div>
+      <div class="subcategories" id="subcategoryBar"></div>
+    </div>
+
+    <div class="grid" id="productGrid">
+      <p style="grid-column: 1 / -1; color: var(--muted);">Carregando produtos...</p>
+    </div>
+  </main>
+
+  <div class="overlay" id="productModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="modalTitle" style="font-size: 1.1rem;"></h2>
+        <button class="close-btn" id="closeProductModal" type="button">&times;</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <div class="overlay" id="cartModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 style="font-size: 1.1rem;">Sua Sacolinha • Opulent Foffys</h2>
+        <button class="close-btn" id="closeCartModal" type="button">&times;</button>
+      </div>
+      <div id="cartItemsList"></div>
+
+      <div class="field-group">
+        <label for="deliverySelect">Retirada ou Entrega</label>
+        <select id="deliverySelect">
+          <option value="Retirada na loja - Petrópolis (Grátis)|0">Retirada na loja - Petrópolis (Grátis)</option>
+          <option value="Entrega PP1 - R$ 3,00|3">Entrega PP1 - R$ 3,00</option>
+          <option value="Entrega PP2 - R$ 1,00|1">Entrega PP2 - R$ 1,00</option>
+          <option value="Entrega PP3 - R$ 1,00|1">Entrega PP3 - R$ 1,00</option>
+        </select>
+      </div>
+
+      <div class="field-group">
+        <label for="customerName">Seu nome (opcional)</label>
+        <input type="text" id="customerName" placeholder="Ex.: Ana Clara" />
+      </div>
+
+      <div class="summary-line">
+        <span>Subtotal</span>
+        <strong id="cartSubtotal">R$ 0,00</strong>
+      </div>
+      <div class="summary-line">
+        <span>Taxa de entrega</span>
+        <strong id="cartDeliveryFee">R$ 0,00</strong>
+      </div>
+      <div class="summary-line summary-total">
+        <span>Total</span>
+        <strong id="cartTotal">R$ 0,00</strong>
+      </div>
+
+      <button class="wa-btn" id="sendWhatsappBtn" type="button">
+        Enviar pedido no WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const SHEET_ID = "1zBNH7YcoLwha-f2sxP1SX_xhw4n2rKO2CnKPWqThkM8";
+    const PRODUTOS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Produtos`;
+    const CONFIG_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Configuracoes`;
+
+    const CONFIG = {
+      nomeLoja: "Opulent Foffys",
+      whatsapp: "5582993679902"
+    };
+
+    const MAIN_CATEGORIES = [
+      "Todos os Produtos",
+      "Papelaria Fofa",
+      "Presentes Rápidos",
+      "Beleza e Cuidados",
+      "Eletrônicos"
+    ];
+
+    const DEFAULT_SUBCATEGORIES = {
+      "Papelaria Fofa": ["Borrachas", "Blocos / Cadernos", "Canetas", "Lápis / grafite"],
+      "Presentes Rápidos": ["Casa", "Velas"],
+      "Beleza e Cuidados": ["Maquiagem", "Sabonetes"],
+      "Eletrônicos": []
+    };
+
+    let PRODUTOS = [];
+    let selectedCategory = "Todos os Produtos";
+    let selectedSubcategory = "Todas";
+    let searchQuery = "";
+    let cart = [];
+
+    const normalizeKey = (str) =>
+      String(str || "")
+        .normalize("NFD")
+        .replace(/[\u0300-\u036f]/g, "")
+        .toLowerCase()
+        .trim();
+
+    function mapMainCategory(rawCategory) {
+      const norm = normalizeKey(rawCategory);
+      if (norm.includes("papelaria")) return "Papelaria Fofa";
+      if (norm.includes("presente")) return "Presentes Rápidos";
+      if (norm.includes("beleza") || norm.includes("cuidado")) return "Beleza e Cuidados";
+      if (norm.includes("eletronic")) return "Eletrônicos";
+      return "Papelaria Fofa";
+    }
+
+    const formatBRL = (value) =>
+      Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    function parsePrice(raw) {
+      if (typeof raw === "number") return raw;
+      const cleaned = String(raw || "0")
+        .replace(/[^\d,.-]/g, "")
+        .replace(/\./g, "")
+        .replace(",", ".");
+      return parseFloat(cleaned) || 0;
+    }
+
+    function parseVariacoes(raw) {
+      if (typeof raw === "number") return [];
+      const str = String(raw || "").trim();
+      if (!str || /^\d+([.,]\d+)?$/.test(str)) return [];
+
+      const colonIdx = str.indexOf(":");
+      if (colonIdx > -1) {
+        const prefix = str.slice(0, colonIdx).trim();
+        const items = str
+          .slice(colonIdx + 1)
+          .split(",")
+          .map((s) => s.trim())
+          .filter((s) => s && !/^\d+([.,]\d+)?$/.test(s));
+        return items.map((opt) => `${prefix}: ${opt}`);
+      }
+
+      return str
+        .split(",")
+        .map((s) => s.trim())
+        .filter((s) => s && !/^\d+([.,]\d+)?$/.test(s));
+    }
+
+    function parseExtraImages(raw) {
+      return String(raw || "")
+        .split("|")
+        .map((u) => u.replace(/\s+/g, " ").trim())
+        .filter((u) => /^https?:\/\//i.test(u));
+    }
+
+    function parseGvizJson(text) {
+      const start = text.indexOf("{");
+      const end = text.lastIndexOf("}");
+      return JSON.parse(text.slice(start, end + 1));
+    }
+
+    async function loadDataFromSheet() {
+      try {
+        const [prodRes, cfgRes] = await Promise.all([
+          fetch(PRODUTOS_URL),
+          fetch(CONFIG_URL).catch(() => null)
+        ]);
+
+        const prodText = await prodRes.text();
+        const prodJson = parseGvizJson(prodText);
+        const rows = prodJson.table.rows || [];
+
+        PRODUTOS = rows
+          .map((r) => {
+            const c = r.c || [];
+            const cell = (idx) => (c[idx] && c[idx].v !== null ? c[idx].v : "");
+            const id = String(cell(0)).trim();
+            const nome = String(cell(1)).trim();
+            if (!id || !nome || id.toLowerCase() === "id") return null;
+
+            const rawCat = String(cell(2)).trim();
+            const categoria = mapMainCategory(rawCat);
+            const subcategorias = String(cell(3))
+              .split(",")
+              .map((s) => s.trim())
+              .filter(Boolean);
+            const preco = parsePrice(c[4] ? (c[4].f || c[4].v) : 0);
+            const variacoes = parseVariacoes(cell(5));
+            const status = String(cell(7)).trim() || "Disponível";
+            const imagem_url = String(cell(8)).trim() || "logo oF.png";
+            const imagens_extras = parseExtraImages(cell(9));
+            const descricao = String(cell(10)).trim();
+
+            return {
+              id,
+              nome,
+              categoria,
+              subcategorias,
+              preco,
+              variacoes,
+              status,
+              imagem_url,
+              imagens_extras,
+              descricao
+            };
+          })
+          .filter(Boolean);
+
+        if (cfgRes && cfgRes.ok) {
+          const cfgText = await cfgRes.text();
+          const cfgJson = parseGvizJson(cfgText);
+          const cfgRows = cfgJson.table.rows || [];
+          const cfgMap = {};
+          cfgRows.forEach((r) => {
+            const c = r.c || [];
+            const k = c[0] && c[0].v ? String(c[0].v).trim() : "";
+            const v = c[1] && c[1].v ? String(c[1].v).trim() : "";
+            if (k) cfgMap[k] = v;
+          });
+          if (cfgMap.nome_loja) {
+            CONFIG.nomeLoja = cfgMap.nome_loja;
+            document.getElementById("storeTitle").textContent = cfgMap.nome_loja;
+          }
+          if (cfgMap.whatsapp) {
+            CONFIG.whatsapp = cfgMap.whatsapp.replace(/\D/g, "");
+          }
+        }
+
+        renderCategories();
+        renderSubcategories();
+        renderProducts();
+      } catch (err) {
+        document.getElementById("productGrid").innerHTML = `
+          <p style="grid-column: 1 / -1; color: #9b2c2c;">
+            Não foi possível carregar os itens da planilha. Verifique se a planilha está compartilhada como "Qualquer pessoa com o link (Leitor)".
+          </p>
+        `;
+      }
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = "";
+      MAIN_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-btn ${selectedCategory === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          selectedCategory = cat;
+          selectedSubcategory = "Todas";
+          renderCategories();
+          renderSubcategories();
+          renderProducts();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function getSubcategoriesForCategory(category) {
+      if (category === "Todos os Produtos") return [];
+      const set = new Set(DEFAULT_SUBCATEGORIES[category] || []);
+      PRODUTOS.filter((p) => p.categoria === category).forEach((p) => {
+        (p.subcategorias || []).forEach((sub) => {
+          if (sub) set.add(sub);
+        });
+      });
+      return Array.from(set);
+    }
+
+    function renderSubcategories() {
+      const bar = document.getElementById("subcategoryBar");
+      bar.innerHTML = "";
+      const subs = getSubcategoriesForCategory(selectedCategory);
+      if (subs.length === 0) return;
+
+      ["Todas", ...subs].forEach((sub) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sub-btn ${selectedSubcategory === sub ? "active" : ""}`;
+        btn.textContent = sub;
+        btn.onclick = () => {
+          selectedSubcategory = sub;
+          renderSubcategories();
+          renderProducts();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function matchesFilter(item) {
+      const matchesCat =
+        selectedCategory === "Todos os Produtos" || item.categoria === selectedCategory;
+      if (!matchesCat) return false;
+
+      const matchesSub =
+        selectedSubcategory === "Todas" ||
+        (item.subcategorias || []).some(
+          (s) => normalizeKey(s) === normalizeKey(selectedSubcategory)
+        );
+      if (!matchesSub) return false;
+
+      if (!searchQuery.trim()) return true;
+
+      const q = normalizeKey(searchQuery);
+      return (
+        normalizeKey(item.nome).includes(q) ||
+        normalizeKey(item.categoria).includes(q) ||
+        (item.subcategorias || []).some((s) => normalizeKey(s).includes(q)) ||
+        normalizeKey(item.descricao || "").includes(q) ||
+        (item.variacoes || []).some((v) => normalizeKey(v).includes(q))
+      );
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = PRODUTOS.filter(matchesFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; color: var(--muted);">Nenhum item encontrado para esse filtro.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item) => {
+          const isOut = item.status.toLowerCase() === "esgotado";
+          const subLabel =
+            item.subcategorias && item.subcategorias.length
+              ? ` • ${item.subcategorias.join(", ")}`
+              : "";
+          const variantsText =
+            item.variacoes && item.variacoes.length
+              ? `<div class="card-variants">${item.variacoes.join(" • ")}</div>`
+              : "";
+          const descText = item.descricao
+            ? `<p class="card-desc">${item.descricao}</p>`
+            : "";
+
+          return `
+            <article class="card">
+              <div>
+                <div class="card-img-wrap" onclick="openProductModal('${item.id}')">
+                  <img src="${item.imagem_url}" alt="${item.nome}" loading="lazy" onerror="this.src='logo oF.png';" />
+                </div>
+                <div class="card-body">
+                  <span class="card-cat">${item.categoria}${subLabel}</span>
+                  <h2 class="card-title">${item.nome}</h2>
+                  ${descText}
+                  ${variantsText}
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="price">${formatBRL(item.preco)}</span>
+                ${
+                  isOut
+                    ? `<span class="badge-out">Esgotado</span>`
+                    : `<button class="add-btn" type="button" onclick="openProductModal('${item.id}')">Adicionar</button>`
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.openProductModal = function (productId) {
+      const item = PRODUTOS.find((p) => p.id === productId);
+      if (!item) return;
+
+      const modal = document.getElementById("productModal");
+      const title = document.getElementById("modalTitle");
+      const body = document.getElementById("modalBody");
+
+      title.textContent = item.nome;
+
+      const allImages = [item.imagem_url, ...(item.imagens_extras || [])].filter(Boolean);
+      const availableVariants = (item.variacoes || []).filter(
+        (v) => !v.toLowerCase().includes("esgotado")
+      );
+
+      const thumbsHtml =
+        allImages.length > 1
+          ? `<div class="gallery-thumbs">
+              ${allImages
+                .map(
+                  (src, i) =>
+                    `<img src="${src}" class="${i === 0 ? "active" : ""}" onclick="document.getElementById('modalMainImg').src='${src}'" alt="Foto ${i + 1}" />`
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      const variantSelectHtml =
+        availableVariants.length > 0
+          ? `
+            <div class="field-group">
+              <label for="variantChoice">Escolha uma opção</label>
+              <select id="variantChoice">
+                ${availableVariants.map((v) => `<option value="${v}">${v}</option>`).join("")}
+              </select>
+            </div>
+          `
+          : "";
+
+      body.innerHTML = `
+        <div style="text-align: center; margin-bottom: 12px;">
+          <img id="modalMainImg" src="${allImages[0]}" alt="${item.nome}" style="max-height: 220px; border-radius: 12px; object-fit: cover;" />
+          ${thumbsHtml}
+        </div>
+        <p style="font-size: 0.85rem; color: var(--accent-dark); font-weight: 700;">${item.categoria}</p>
+        <p style="font-size: 1.15rem; font-weight: 800; margin: 6px 0;">${formatBRL(item.preco)}</p>
+        ${item.descricao ? `<p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">${item.descricao}</p>` : ""}
+        ${variantSelectHtml}
+        <button class="add-btn" style="width: 100%; padding: 11px; margin-top: 8px;" type="button" id="confirmAddBtn">
+          Colocar na sacolinha
+        </button>
+      `;
+
+      document.getElementById("confirmAddBtn").onclick = () => {
+        const chosenVariant = document.getElementById("variantChoice")?.value || "";
+        addToCart(item, chosenVariant);
+        modal.classList.remove("open");
+      };
+
+      modal.classList.add("open");
+    };
+
+    function addToCart(product, variant) {
+      const key = `${product.id}__${variant}`;
+      const existing = cart.find((c) => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: product.id,
+          nome: product.nome,
+          preco: product.preco,
+          variacao:
