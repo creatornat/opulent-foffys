@@ -68,8 +68,8 @@
     }
 
     .brand-logo-circle {
-      width: 88px;
-      height: 88px;
+      width: 92px;
+      height: 92px;
       border-radius: 50%;
       overflow: hidden;
       flex-shrink: 0;
@@ -123,8 +123,8 @@
       }
 
       .brand-logo-circle {
-        width: 96px;
-        height: 96px;
+        width: 100px;
+        height: 100px;
       }
 
       .cart-btn {
@@ -563,9 +563,9 @@
       <div class="brand">
         <div class="brand-logo-circle">
           <img
-            src="logo oF.png"
+            src="https://lh3.googleusercontent.com/d/1U5uQf9qTJhZTUnQmLvvmd4mikMkwUf36"
             alt="Logo Opulent Foffys"
-            onerror="this.src='https://static.wixstatic.com/media/66a81b_a98135d6df1d4ca6b93c8250079445bc.svg';"
+            onerror="this.onerror=null; this.src='logo oF.png';"
           />
         </div>
         <div class="brand-text">
@@ -649,6 +649,7 @@
   </div>
 
   <script>
+    const LOGO_URL = "https://lh3.googleusercontent.com/d/1U5uQf9qTJhZTUnQmLvvmd4mikMkwUf36";
     const SHEET_ID = "1zBNH7YcoLwha-f2sxP1SX_xhw4n2rKO2CnKPWqThkM8";
     const PRODUTOS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Produtos`;
     const CONFIG_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Configuracoes`;
@@ -684,59 +685,4 @@
       { id: "PROD-008", nome: "Delineador - Preto Intense", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_4659a8b471fb45539dc585f47388e4ce~mv2.png", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
       { id: "PROD-009", nome: "Base líquida - Pó Compacto - Blush", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Esgotado", imagem_url: "https://static.wixstatic.com/media/66a81b_19cf619314794b8ab98e2e3af6d35c5c~mv2.png", imagens_extras: [], descricao: "SOMENTE NA LOJA FÍSICA - Maquiagem para o dia a dia." },
       { id: "PROD-010", nome: "Porta batom - bolsinha com zíper - rosa", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_f3b270e81d3a4b98818a1a21ae9eab60~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_392249cdd12b40809634afc460ee4940~mv2.png"], descricao: "" },
-      { id: "PROD-011", nome: "Pincel - Kit calda de sereia", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: ["Cor: Dourado", "Cor: Dourado com vermelho", "Cor: Roxo"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_49893c1e68dd4f08b08d87e291d265f8~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_56e43c217b8f440387df36823d967752~mv2.jpg", "https://static.wixstatic.com/media/66a81b_daef74f2a65f4e70a80b731ccb493dce~mv2.jpg"], descricao: "" },
-      { id: "PROD-012", nome: "Sabonete Baby Glicerinado - Infantil", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 15.00, variacoes: ["Formato: Chupeta"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_91bf0819d1594ce095073e98fb7965bf~mv2.jpg", imagens_extras: [], descricao: "Para o dia a dia" },
-      { id: "PROD-013", nome: "Sabonete Glicerinado - Quadradinhos de Natal", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 25.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_a2709959b5e04aaca897bd444da9baa0~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_c4d6a4e3a04d4a1e947c6bce6bb5d5be~mv2.jpeg"], descricao: "Para o dia a dia." },
-      { id: "PROD-014", nome: "Sabonete Glicerinado - Flores", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_02bee669374d47f78fef66bce0255357~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_85574b561bf04160925aef77ad0b3b1d~mv2.jpeg", "https://static.wixstatic.com/media/66a81b_6ca403501063412ebcbfc40913637c5e~mv2.jpeg"], descricao: "Aroma e Cor deve escolher na loja física. Compra online será enviado o que tiver em estoque." },
-      { id: "PROD-015", nome: "Hidratante Corporal - Bob Esponja - O Boticário", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos"], preco: 35.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_8056715af3274517bdb61d08bbdbd492~mv2.jpg", imagens_extras: [], descricao: "" },
-      { id: "PROD-016", nome: "Perfuma Liz - O Boticário - 100ml", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos"], preco: 100.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_ad46abb211a742769e2cc6e7e320bc87~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_cf9cba237fa74d98a96dd2b5e5a0c142~mv2.jpg"], descricao: "" },
-      { id: "PROD-017", nome: "Sombra - Kit 5 cores - Miss Rôse", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: ["Cor Sombra: Cor 01", "Cor Sombra: Cor 02", "Cor Sombra: Cor 03", "Cor Sombra: Cor 04", "Cor Sombra: Cor 06", "Cor Sombra: Cor 07", "Cor Sombra: Cor 08"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_d879617b580641c18f185ff8afe8d8d2~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_725250868b294cf391b9163108215ca6~mv2.jpg", "https://static.wixstatic.com/media/66a81b_e55477f3867d482eaf7d2534f8c715ac~mv2.jpg", "https://static.wixstatic.com/media/66a81b_8ece3cb99bdc40e3bc525c3235ee70f2~mv2.jpg", "https://static.wixstatic.com/media/66a81b_9484907f91df4d4ca29e2232f611fc25~mv2.jpg", "https://static.wixstatic.com/media/66a81b_5134c5914886432e865c49569b92f0e4~mv2.jpg"], descricao: "" },
-      { id: "PROD-018", nome: "Sabonete Barra - Edição Natal", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 28.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_c5c3467db968473a81e1c6f2b116c11d~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_71e1d0c4e76f4d5a9a455a5ed3a2e144~mv2.jpg"], descricao: "" },
-      { id: "PROD-019", nome: "Rímel - Vivai", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: ["Cor Rímel: Azul", "Cor Rímel: Roxo", "Cor Rímel: Vermelho"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_04f3e65d401c4d7098f129e841d3f7db~mv2.jpg", imagens_extras: [], descricao: "" },
-      { id: "PROD-020", nome: "Batom Líquido Matte - Cor grená", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_9bf95932c8674613aa895913017c2025~mv2.jpg", imagens_extras: [], descricao: "" },
-      { id: "PROD-021", nome: "Pincel mini maquiagem - Kit com 8 unidades", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_88d22cb170da4315bd56f17fc850139e~mv2.jpg", imagens_extras: [], descricao: "" },
-      { id: "PROD-022", nome: "Batom bala - matte - diversas cores", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_1564c02ec860487e9fd552a1e9ae3408~mv2.jpg", imagens_extras: [], descricao: "Escolher cor na loja física. Compras online será enviado batom aleatório conforme estoque." },
-      { id: "PROD-023", nome: "Porta Joia com divisória - rosa", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos"], preco: 20.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_19d45bec846d4992b86dcdb6413f9010~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_493335096c7a4574ac9ea20080365c95~mv2.jpg"], descricao: "" },
-      { id: "PROD-024", nome: "Pincel maquiagem - Tam M - QDB", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem", "Presentes Charmosos"], preco: 22.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_2afd45aa58aa4ed3ac1c708a05d31919~mv2.jpg", imagens_extras: [], descricao: "" },
-      { id: "PROD-025", nome: "Porta objetos e papel higiênico", categoria: "Presentes Rápidos", subcategorias: ["Casa"], preco: 29.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_89cb70691f87433d87b7d810b9e0c380~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_be4c83b229854b86a4e50f9c9e4236d0~mv2.jpg"], descricao: "" },
-      { id: "PROD-026", nome: "Cabo HDMI 5 metros - Inova", categoria: "Eletrônicos", subcategorias: ["Eletrônicos e Acessórios"], preco: 24.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_c55e2734252f45ef82c0517be76adee8~mv2.jpg", imagens_extras: [], descricao: "" },
-      { id: "PROD-027", nome: "Esponja para Mamadeira, Garrafa e Caneca", categoria: "Presentes Rápidos", subcategorias: ["Casa"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_7414d624ffbe41a885c3f94ed5d9c449~mv2.jpg", imagens_extras: [], descricao: "" },
-      { id: "PROD-028", nome: "Sabonete Eudora Frutas Vermelhas - Caixa com 4 unidades", categoria: "Beleza e Cuidados", subcategorias: ["Sabonetes"], preco: 21.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_9d8379a88fa04852b188f941f50c5211~mv2.jpg", imagens_extras: [], descricao: "" }
-    ];
-
-    let PRODUTOS = [...FALLBACK_PRODUCTS];
-    let selectedCategory = "Todos os Produtos";
-    let selectedSubcategory = "Todas";
-    let searchQuery = "";
-    let cart = [];
-
-    const normalizeKey = (str) =>
-      String(str || "")
-        .normalize("NFD")
-        .replace(/[\u0300-\u036f]/g, "")
-        .toLowerCase()
-        .trim();
-
-    function mapMainCategory(rawCategory, rawSubs) {
-      const norm = normalizeKey(rawCategory);
-      const subsNorm = normalizeKey(rawSubs);
-      if (norm.includes("papelaria")) return "Papelaria Fofa";
-      if (norm.includes("presente") || norm.includes("casa") || norm.includes("vela")) return "Presentes Rápidos";
-      if (norm.includes("beleza") || norm.includes("cuidado") || subsNorm.includes("maquiagem") || subsNorm.includes("sabonete")) return "Beleza e Cuidados";
-      if (norm.includes("eletronic")) return "Eletrônicos";
-      return "Papelaria Fofa";
-    }
-
-    const formatBRL = (value) =>
-      Number(value || 0).toLocaleString("pt-BR", {
-        style: "currency",
-        currency: "BRL"
-      });
-
-    function parsePrice(raw) {
-      if (typeof raw === "number") return raw;
-      const cleaned = String(raw || "0")
-        .replace(/[^\d,.-]/g, "")
-        .replace(/\./g, "")
-        .replace(",", ".");
-      return parseFloat(cleaned)
+      { id: "PROD-011", nome: "Pincel - Kit calda de sereia", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: ["Cor: Dourado", "Cor: Dourado com vermelho", "Cor: Roxo"], status: "Disponível", imagem_url: "
