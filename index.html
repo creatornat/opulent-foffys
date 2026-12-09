@@ -226,19 +226,34 @@
 
     .card-img-wrap {
       aspect-ratio: 1 / 1;
-      background: var(--surface-soft);
+      background: #ffffff;
+      border-bottom: 1px solid var(--surface-soft);
       display: flex;
       align-items: center;
       justify-content: center;
+      padding: 8px;
       overflow: hidden;
       cursor: pointer;
+      position: relative;
     }
 
     .card-img-wrap img {
       width: 100%;
       height: 100%;
-      object-fit: cover;
+      object-fit: contain;
       display: block;
+    }
+
+    .photo-count-badge {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(61, 39, 46, 0.72);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
     }
 
     .card-body {
@@ -363,12 +378,12 @@
       gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
-      margin-top: 8px;
+      margin-top: 10px;
     }
 
     .gallery-thumbs img {
-      width: 52px;
-      height: 52px;
+      width: 54px;
+      height: 54px;
       border-radius: 8px;
       object-fit: cover;
       border: 2px solid var(--border);
@@ -570,12 +585,43 @@
 
     const DEFAULT_SUBCATEGORIES = {
       "Papelaria Fofa": ["Borrachas", "Blocos / Cadernos", "Canetas", "Lápis / grafite"],
-      "Presentes Rápidos": ["Casa", "Velas"],
+      "Presentes Rápidos": ["Casa", "Velas", "Presentes Charmosos"],
       "Beleza e Cuidados": ["Maquiagem", "Sabonetes"],
       "Eletrônicos": []
     };
 
-    let PRODUTOS = [];
+    const FALLBACK_PRODUCTS = [
+      { id: "PROD-001", nome: "Lápis Duo com apontador - olhos e sobrancelha", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_4f17981e8df8449aaf72b582ba2c5a0e~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_30cb76037c2c4f6a89a4f60edcecf2ef~mv2.png"], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-002", nome: "Lip Tint - Ursinho - Pink21", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_17063d62fb2042b3a6ee45ffa1d42a3e~mv2.jpg", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-003", nome: "Gloss labial Lady Beauty", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: ["Sabor: Maçã", "Sabor: Menta"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_fbfeea0007c14cdba490f6e73e9513fd~mv2.jpg", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-004", nome: "Gloss Infantil Gatinha", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: ["Cor: Rosa claro", "Cor: Rosa", "Cor: Rosa choque", "Cor: Roxo claro", "Cor: Roxo"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_6841032d85a64017b25a5bf5afaf19b7~mv2.jpg", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-005", nome: "Gloss Infantil Picolé - cor sortida", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_18f39d76819b4ddb89ec6f54140b7a13~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_abe75078192a4889a45743db734b5940~mv2.jpg"], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-006", nome: "Pó para finalização - Pó banana", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_552cfa2b5ed84aa59da9af6f5399f294~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_3e82a19763984ff581b5203d786b84c0~mv2.jpg"], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-007", nome: "Pó de Fada - Rosto e Cabelo - Iluminador", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_38eddc448dce4b38bc3c857821ff2146~mv2.jpg", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-008", nome: "Delineador - Preto Intense", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_4659a8b471fb45539dc585f47388e4ce~mv2.png", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
+      { id: "PROD-009", nome: "Base líquida - Pó Compacto - Blush", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Esgotado", imagem_url: "https://static.wixstatic.com/media/66a81b_19cf619314794b8ab98e2e3af6d35c5c~mv2.png", imagens_extras: [], descricao: "SOMENTE NA LOJA FÍSICA - Maquiagem para o dia a dia." },
+      { id: "PROD-010", nome: "Porta batom - bolsinha com zíper - rosa", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_f3b270e81d3a4b98818a1a21ae9eab60~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_392249cdd12b40809634afc460ee4940~mv2.png"], descricao: "" },
+      { id: "PROD-011", nome: "Pincel - Kit calda de sereia", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: ["Cor: Dourado", "Cor: Dourado com vermelho", "Cor: Roxo"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_49893c1e68dd4f08b08d87e291d265f8~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_56e43c217b8f440387df36823d967752~mv2.jpg", "https://static.wixstatic.com/media/66a81b_daef74f2a65f4e70a80b731ccb493dce~mv2.jpg"], descricao: "" },
+      { id: "PROD-012", nome: "Sabonete Baby Glicerinado - Infantil", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 15.00, variacoes: ["Formato: Chupeta"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_91bf0819d1594ce095073e98fb7965bf~mv2.jpg", imagens_extras: [], descricao: "Para o dia a dia" },
+      { id: "PROD-013", nome: "Sabonete Glicerinado - Quadradinhos de Natal", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 25.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_a2709959b5e04aaca897bd444da9baa0~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_c4d6a4e3a04d4a1e947c6bce6bb5d5be~mv2.jpeg"], descricao: "Para o dia a dia." },
+      { id: "PROD-014", nome: "Sabonete Glicerinado - Flores", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_02bee669374d47f78fef66bce0255357~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_85574b561bf04160925aef77ad0b3b1d~mv2.jpeg", "https://static.wixstatic.com/media/66a81b_6ca403501063412ebcbfc40913637c5e~mv2.jpeg"], descricao: "Aroma e Cor deve escolher na loja física. Compra online será enviado o que tiver em estoque." },
+      { id: "PROD-015", nome: "Hidratante Corporal - Bob Esponja - O Boticário", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos"], preco: 35.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_8056715af3274517bdb61d08bbdbd492~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-016", nome: "Perfuma Liz - O Boticário - 100ml", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos"], preco: 100.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_ad46abb211a742769e2cc6e7e320bc87~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_cf9cba237fa74d98a96dd2b5e5a0c142~mv2.jpg"], descricao: "" },
+      { id: "PROD-017", nome: "Sombra - Kit 5 cores - Miss Rôse", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: ["Cor Sombra: Cor 01", "Cor Sombra: Cor 02", "Cor Sombra: Cor 03", "Cor Sombra: Cor 04", "Cor Sombra: Cor 06", "Cor Sombra: Cor 07", "Cor Sombra: Cor 08"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_d879617b580641c18f185ff8afe8d8d2~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_725250868b294cf391b9163108215ca6~mv2.jpg", "https://static.wixstatic.com/media/66a81b_e55477f3867d482eaf7d2534f8c715ac~mv2.jpg", "https://static.wixstatic.com/media/66a81b_8ece3cb99bdc40e3bc525c3235ee70f2~mv2.jpg", "https://static.wixstatic.com/media/66a81b_9484907f91df4d4ca29e2232f611fc25~mv2.jpg", "https://static.wixstatic.com/media/66a81b_5134c5914886432e865c49569b92f0e4~mv2.jpg"], descricao: "" },
+      { id: "PROD-018", nome: "Sabonete Barra - Edição Natal", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Sabonetes"], preco: 28.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_c5c3467db968473a81e1c6f2b116c11d~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_71e1d0c4e76f4d5a9a455a5ed3a2e144~mv2.jpg"], descricao: "" },
+      { id: "PROD-019", nome: "Rímel - Vivai", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: ["Cor Rímel: Azul", "Cor Rímel: Roxo", "Cor Rímel: Vermelho"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_04f3e65d401c4d7098f129e841d3f7db~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-020", nome: "Batom Líquido Matte - Cor grená", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_9bf95932c8674613aa895913017c2025~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-021", nome: "Pincel mini maquiagem - Kit com 8 unidades", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_88d22cb170da4315bd56f17fc850139e~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-022", nome: "Batom bala - matte - diversas cores", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_1564c02ec860487e9fd552a1e9ae3408~mv2.jpg", imagens_extras: [], descricao: "Escolher cor na loja física. Compras online será enviado batom aleatório conforme estoque." },
+      { id: "PROD-023", nome: "Porta Joia com divisória - rosa", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos"], preco: 20.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_19d45bec846d4992b86dcdb6413f9010~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_493335096c7a4574ac9ea20080365c95~mv2.jpg"], descricao: "" },
+      { id: "PROD-024", nome: "Pincel maquiagem - Tam M - QDB", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem", "Presentes Charmosos"], preco: 22.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_2afd45aa58aa4ed3ac1c708a05d31919~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-025", nome: "Porta objetos e papel higiênico", categoria: "Presentes Rápidos", subcategorias: ["Casa"], preco: 29.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_89cb70691f87433d87b7d810b9e0c380~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_be4c83b229854b86a4e50f9c9e4236d0~mv2.jpg"], descricao: "" },
+      { id: "PROD-026", nome: "Cabo HDMI 5 metros - Inova", categoria: "Eletrônicos", subcategorias: ["Eletrônicos e Acessórios"], preco: 24.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_c55e2734252f45ef82c0517be76adee8~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-027", nome: "Esponja para Mamadeira, Garrafa e Caneca", categoria: "Presentes Rápidos", subcategorias: ["Casa"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_7414d624ffbe41a885c3f94ed5d9c449~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-028", nome: "Sabonete Eudora Frutas Vermelhas - Caixa com 4 unidades", categoria: "Beleza e Cuidados", subcategorias: ["Sabonetes"], preco: 21.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_9d8379a88fa04852b188f941f50c5211~mv2.jpg", imagens_extras: [], descricao: "" }
+    ];
+
+    let PRODUTOS = [...FALLBACK_PRODUCTS];
     let selectedCategory = "Todos os Produtos";
     let selectedSubcategory = "Todas";
     let searchQuery = "";
@@ -588,11 +634,12 @@
         .toLowerCase()
         .trim();
 
-    function mapMainCategory(rawCategory) {
+    function mapMainCategory(rawCategory, rawSubs) {
       const norm = normalizeKey(rawCategory);
+      const subsNorm = normalizeKey(rawSubs);
       if (norm.includes("papelaria")) return "Papelaria Fofa";
-      if (norm.includes("presente")) return "Presentes Rápidos";
-      if (norm.includes("beleza") || norm.includes("cuidado")) return "Beleza e Cuidados";
+      if (norm.includes("presente") || norm.includes("casa") || norm.includes("vela")) return "Presentes Rápidos";
+      if (norm.includes("beleza") || norm.includes("cuidado") || subsNorm.includes("maquiagem") || subsNorm.includes("sabonete")) return "Beleza e Cuidados";
       if (norm.includes("eletronic")) return "Eletrônicos";
       return "Papelaria Fofa";
     }
@@ -637,7 +684,7 @@
     function parseExtraImages(raw) {
       return String(raw || "")
         .split("|")
-        .map((u) => u.replace(/\s+/g, " ").trim())
+        .map((u) => u.replace(/\s+/g, "").trim())
         .filter((u) => /^https?:\/\//i.test(u));
     }
 
@@ -648,17 +695,23 @@
     }
 
     async function loadDataFromSheet() {
+      renderCategories();
+      renderSubcategories();
+      renderProducts();
+
       try {
         const [prodRes, cfgRes] = await Promise.all([
           fetch(PRODUTOS_URL),
           fetch(CONFIG_URL).catch(() => null)
         ]);
 
+        if (!prodRes.ok) return;
+
         const prodText = await prodRes.text();
         const prodJson = parseGvizJson(prodText);
         const rows = prodJson.table.rows || [];
 
-        PRODUTOS = rows
+        const liveProducts = rows
           .map((r) => {
             const c = r.c || [];
             const cell = (idx) => (c[idx] && c[idx].v !== null ? c[idx].v : "");
@@ -667,15 +720,17 @@
             if (!id || !nome || id.toLowerCase() === "id") return null;
 
             const rawCat = String(cell(2)).trim();
-            const categoria = mapMainCategory(rawCat);
-            const subcategorias = String(cell(3))
+            const rawSubsStr = String(cell(3)).trim();
+            const categoria = mapMainCategory(rawCat, rawSubsStr);
+            const subcategorias = rawSubsStr
               .split(",")
               .map((s) => s.trim())
-              .filter(Boolean);
+              .filter((s) => s && normalizeKey(s) !== normalizeKey(categoria));
             const preco = parsePrice(c[4] ? (c[4].f || c[4].v) : 0);
             const variacoes = parseVariacoes(cell(5));
             const status = String(cell(7)).trim() || "Disponível";
-            const imagem_url = String(cell(8)).trim() || "logo oF.png";
+            const rawImg = String(cell(8)).trim();
+            const imagem_url = /^https?:\/\//i.test(rawImg) ? rawImg : "logo oF.png";
             const imagens_extras = parseExtraImages(cell(9));
             const descricao = String(cell(10)).trim();
 
@@ -693,6 +748,10 @@
             };
           })
           .filter(Boolean);
+
+        if (liveProducts.length > 0) {
+          PRODUTOS = liveProducts;
+        }
 
         if (cfgRes && cfgRes.ok) {
           const cfgText = await cfgRes.text();
@@ -718,11 +777,7 @@
         renderSubcategories();
         renderProducts();
       } catch (err) {
-        document.getElementById("productGrid").innerHTML = `
-          <p style="grid-column: 1 / -1; color: #9b2c2c;">
-            Não foi possível carregar os itens da planilha. Verifique se a planilha está compartilhada como "Qualquer pessoa com o link (Leitor)".
-          </p>
-        `;
+        // Mantem os produtos carregados do fallback caso o Google Sheets bloqueie o acesso
       }
     }
 
@@ -750,7 +805,9 @@
       const set = new Set(DEFAULT_SUBCATEGORIES[category] || []);
       PRODUTOS.filter((p) => p.categoria === category).forEach((p) => {
         (p.subcategorias || []).forEach((sub) => {
-          if (sub) set.add(sub);
+          if (sub && normalizeKey(sub) !== normalizeKey(category)) {
+            set.add(sub);
+          }
         });
       });
       return Array.from(set);
@@ -812,9 +869,14 @@
       grid.innerHTML = filtered
         .map((item) => {
           const isOut = item.status.toLowerCase() === "esgotado";
-          const subLabel =
-            item.subcategorias && item.subcategorias.length
-              ? ` • ${item.subcategorias.join(", ")}`
+          const cleanSubs = (item.subcategorias || []).filter(
+            (s) => normalizeKey(s) !== normalizeKey(item.categoria)
+          );
+          const subLabel = cleanSubs.length ? ` • ${cleanSubs[0]}` : "";
+          const totalPhotos = 1 + (item.imagens_extras ? item.imagens_extras.length : 0);
+          const photoBadge =
+            totalPhotos > 1
+              ? `<span class="photo-count-badge">+${totalPhotos - 1} foto${totalPhotos > 2 ? "s" : ""}</span>`
               : "";
           const variantsText =
             item.variacoes && item.variacoes.length
@@ -828,7 +890,8 @@
             <article class="card">
               <div>
                 <div class="card-img-wrap" onclick="openProductModal('${item.id}')">
-                  <img src="${item.imagem_url}" alt="${item.nome}" loading="lazy" onerror="this.src='logo oF.png';" />
+                  <img src="${item.imagem_url}" alt="${item.nome}" loading="lazy" />
+                  ${photoBadge}
                 </div>
                 <div class="card-body">
                   <span class="card-cat">${item.categoria}${subLabel}</span>
@@ -892,7 +955,7 @@
 
       body.innerHTML = `
         <div style="text-align: center; margin-bottom: 12px;">
-          <img id="modalMainImg" src="${allImages[0]}" alt="${item.nome}" style="max-height: 220px; border-radius: 12px; object-fit: cover;" />
+          <img id="modalMainImg" src="${allImages[0]}" alt="${item.nome}" style="max-height: 240px; max-width: 100%; border-radius: 12px; object-fit: contain;" />
           ${thumbsHtml}
         </div>
         <p style="font-size: 0.85rem; color: var(--accent-dark); font-weight: 700;">${item.categoria}</p>
@@ -924,4 +987,115 @@
           id: product.id,
           nome: product.nome,
           preco: product.preco,
-          variacao:
+          variacao: variant,
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex((c) => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+      renderCartModal();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Sua sacolinha está vazia.</p>`;
+      } else {
+        list.innerHTML = cart
+          .map(
+            (item) => `
+            <div class="cart-item">
+              <div>
+                <strong>${item.nome}</strong>
+                ${item.variacao ? `<div style="font-size: 0.78rem; color: var(--muted);">${item.variacao}</div>` : ""}
+                <div style="font-size: 0.84rem; color: var(--accent-dark); font-weight: 700;">
+                  ${formatBRL(item.preco * item.qty)}
+                </div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" onclick="changeQty('${item.key}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" type="button" onclick="changeQty('${item.key}', 1)">+</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const subtotal = cart.reduce((acc, item) => acc + item.preco * item.qty, 0);
+      const [, feeStr] = document.getElementById("deliverySelect").value.split("|");
+      const fee = Number(feeStr || 0);
+      const total = subtotal + fee;
+
+      document.getElementById("cartSubtotal").textContent = formatBRL(subtotal);
+      document.getElementById("cartDeliveryFee").textContent = formatBRL(fee);
+      document.getElementById("cartTotal").textContent = formatBRL(total);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    });
+
+    document.getElementById("closeProductModal").addEventListener("click", () => {
+      document.getElementById("productModal").classList.remove("open");
+    });
+
+    document.getElementById("closeCartModal").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+
+    document.getElementById("deliverySelect").addEventListener("change", renderCartModal);
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (cart.length === 0) return;
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const [deliveryLabel, feeStr] = document.getElementById("deliverySelect").value.split("|");
+      const fee = Number(feeStr || 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.preco * item.qty, 0);
+      const total = subtotal + fee;
+
+      const lines = [
+        `Olá *${CONFIG.nomeLoja}*! Gostaria de fazer um pedido:`,
+        customerName ? `Cliente: *${customerName}*` : "",
+        "",
+        "*Itens:*",
+        ...cart.map(
+          (i) =>
+            `• ${i.qty}x ${i.nome}${i.variacao ? ` (${i.variacao})` : ""} — ${formatBRL(i.preco * i.qty)}`
+        ),
+        "",
+        `Subtotal: ${formatBRL(subtotal)}`,
+        `Opção: ${deliveryLabel}`,
+        `*Total: ${formatBRL(total)}*`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    loadDataFromSheet();
+  </script>
+</body>
+</html>
