@@ -653,6 +653,8 @@
     const SHEET_ID = "1zBNH7YcoLwha-f2sxP1SX_xhw4n2rKO2CnKPWqThkM8";
     const PRODUTOS_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Produtos`;
     const CONFIG_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&sheet=Configuracoes`;
+    const CACHE_KEY = "opulent_foffys_catalog_v2";
+    const CACHE_TTL_MS = 1000 * 60 * 15; // 15 minutos
 
     const CONFIG = {
       nomeLoja: "Opulent Foffys",
@@ -669,7 +671,7 @@
 
     const DEFAULT_SUBCATEGORIES = {
       "Papelaria Fofa": ["Borrachas", "Blocos / Cadernos", "Canetas", "Lápis / grafite"],
-      "Presentes Rápidos": ["Casa", "Velas", "Presentes Charmosos"],
+      "Presentes Rápidos": ["Casa", "Velas"],
       "Beleza e Cuidados": ["Maquiagem", "Sabonetes"],
       "Eletrônicos": []
     };
@@ -684,5 +686,560 @@
       { id: "PROD-007", nome: "Pó de Fada - Rosto e Cabelo - Iluminador", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_38eddc448dce4b38bc3c857821ff2146~mv2.jpg", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
       { id: "PROD-008", nome: "Delineador - Preto Intense", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_4659a8b471fb45539dc585f47388e4ce~mv2.png", imagens_extras: [], descricao: "Maquiagem para o dia a dia." },
       { id: "PROD-009", nome: "Base líquida - Pó Compacto - Blush", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Esgotado", imagem_url: "https://static.wixstatic.com/media/66a81b_19cf619314794b8ab98e2e3af6d35c5c~mv2.png", imagens_extras: [], descricao: "SOMENTE NA LOJA FÍSICA - Maquiagem para o dia a dia." },
-      { id: "PROD-010", nome: "Porta batom - bolsinha com zíper - rosa", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_f3b270e81d3a4b98818a1a21ae9eab60~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_392249cdd12b40809634afc460ee4940~mv2.png"], descricao: "" },
-      { id: "PROD-011", nome: "Pincel - Kit calda de sereia", categoria: "Beleza e Cuidados", subcategorias: ["Presentes Charmosos", "Maquiagem"], preco: 10.00, variacoes: ["Cor: Dourado", "Cor: Dourado com vermelho", "Cor: Roxo"], status: "Disponível", imagem_url: "
+      { id: "PROD-010", nome: "Porta batom - bolsinha com zíper - rosa", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_f3b270e81d3a4b98818a1a21ae9eab60~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_392249cdd12b40809634afc460ee4940~mv2.png"], descricao: "" },
+      { id: "PROD-011", nome: "Pincel - Kit calda de sereia", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: ["Cor: Dourado", "Cor: Dourado com vermelho", "Cor: Roxo"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_49893c1e68dd4f08b08d87e291d265f8~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_56e43c217b8f440387df36823d967752~mv2.jpg", "https://static.wixstatic.com/media/66a81b_daef74f2a65f4e70a80b731ccb493dce~mv2.jpg"], descricao: "" },
+      { id: "PROD-012", nome: "Sabonete Baby Glicerinado - Infantil", categoria: "Beleza e Cuidados", subcategorias: ["Sabonetes"], preco: 15.00, variacoes: ["Formato: Chupeta"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_91bf0819d1594ce095073e98fb7965bf~mv2.jpg", imagens_extras: [], descricao: "Para o dia a dia" },
+      { id: "PROD-013", nome: "Sabonete Glicerinado - Quadradinhos de Natal", categoria: "Beleza e Cuidados", subcategorias: ["Sabonetes"], preco: 25.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_a2709959b5e04aaca897bd444da9baa0~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_c4d6a4e3a04d4a1e947c6bce6bb5d5be~mv2.jpeg"], descricao: "Para o dia a dia." },
+      { id: "PROD-014", nome: "Sabonete Glicerinado - Flores", categoria: "Beleza e Cuidados", subcategorias: ["Sabonetes"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_02bee669374d47f78fef66bce0255357~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_85574b561bf04160925aef77ad0b3b1d~mv2.jpeg", "https://static.wixstatic.com/media/66a81b_6ca403501063412ebcbfc40913637c5e~mv2.jpeg"], descricao: "Aroma e Cor deve escolher na loja física. Compra online será enviado o que tiver em estoque." },
+      { id: "PROD-015", nome: "Hidratante Corporal - Bob Esponja - O Boticário", categoria: "Beleza e Cuidados", subcategorias: [], preco: 35.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_8056715af3274517bdb61d08bbdbd492~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-016", nome: "Perfuma Liz - O Boticário - 100ml", categoria: "Beleza e Cuidados", subcategorias: [], preco: 100.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_ad46abb211a742769e2cc6e7e320bc87~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_cf9cba237fa74d98a96dd2b5e5a0c142~mv2.jpg"], descricao: "" },
+      { id: "PROD-017", nome: "Sombra - Kit 5 cores - Miss Rôse", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: ["Cor Sombra: Cor 01", "Cor Sombra: Cor 02", "Cor Sombra: Cor 03", "Cor Sombra: Cor 04", "Cor Sombra: Cor 06", "Cor Sombra: Cor 07", "Cor Sombra: Cor 08"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_d879617b580641c18f185ff8afe8d8d2~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_725250868b294cf391b9163108215ca6~mv2.jpg", "https://static.wixstatic.com/media/66a81b_e55477f3867d482eaf7d2534f8c715ac~mv2.jpg", "https://static.wixstatic.com/media/66a81b_8ece3cb99bdc40e3bc525c3235ee70f2~mv2.jpg", "https://static.wixstatic.com/media/66a81b_9484907f91df4d4ca29e2232f611fc25~mv2.jpg", "https://static.wixstatic.com/media/66a81b_5134c5914886432e865c49569b92f0e4~mv2.jpg"], descricao: "" },
+      { id: "PROD-018", nome: "Sabonete Barra - Edição Natal", categoria: "Beleza e Cuidados", subcategorias: ["Sabonetes"], preco: 28.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_c5c3467db968473a81e1c6f2b116c11d~mv2.png", imagens_extras: ["https://static.wixstatic.com/media/66a81b_71e1d0c4e76f4d5a9a455a5ed3a2e144~mv2.jpg"], descricao: "" },
+      { id: "PROD-019", nome: "Rímel - Vivai", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: ["Cor Rímel: Azul", "Cor Rímel: Roxo", "Cor Rímel: Vermelho"], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_04f3e65d401c4d7098f129e841d3f7db~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-020", nome: "Batom Líquido Matte - Cor grená", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_9bf95932c8674613aa895913017c2025~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-021", nome: "Pincel mini maquiagem - Kit com 8 unidades", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 10.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_88d22cb170da4315bd56f17fc850139e~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-022", nome: "Batom bala - matte - diversas cores", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_1564c02ec860487e9fd552a1e9ae3408~mv2.jpg", imagens_extras: [], descricao: "Escolher cor na loja física. Compras online será enviado batom aleatório conforme estoque." },
+      { id: "PROD-023", nome: "Porta Joia com divisória - rosa", categoria: "Beleza e Cuidados", subcategorias: [], preco: 20.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_19d45bec846d4992b86dcdb6413f9010~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_493335096c7a4574ac9ea20080365c95~mv2.jpg"], descricao: "" },
+      { id: "PROD-024", nome: "Pincel maquiagem - Tam M - QDB", categoria: "Beleza e Cuidados", subcategorias: ["Maquiagem"], preco: 22.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_2afd45aa58aa4ed3ac1c708a05d31919~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-025", nome: "Porta objetos e papel higiênico", categoria: "Presentes Rápidos", subcategorias: ["Casa"], preco: 29.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_89cb70691f87433d87b7d810b9e0c380~mv2.jpg", imagens_extras: ["https://static.wixstatic.com/media/66a81b_be4c83b229854b86a4e50f9c9e4236d0~mv2.jpg"], descricao: "" },
+      { id: "PROD-026", nome: "Cabo HDMI 5 metros - Inova", categoria: "Eletrônicos", subcategorias: ["Eletrônicos e Acessórios"], preco: 24.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_c55e2734252f45ef82c0517be76adee8~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-027", nome: "Esponja para Mamadeira, Garrafa e Caneca", categoria: "Presentes Rápidos", subcategorias: ["Casa"], preco: 5.00, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_7414d624ffbe41a885c3f94ed5d9c449~mv2.jpg", imagens_extras: [], descricao: "" },
+      { id: "PROD-028", nome: "Sabonete Eudora Frutas Vermelhas - Caixa com 4 unidades", categoria: "Beleza e Cuidados", subcategorias: ["Sabonetes"], preco: 21.90, variacoes: [], status: "Disponível", imagem_url: "https://static.wixstatic.com/media/66a81b_9d8379a88fa04852b188f941f50c5211~mv2.jpg", imagens_extras: [], descricao: "" }
+    ];
+
+    let PRODUTOS = [...FALLBACK_PRODUCTS];
+    let selectedCategory = "Todos os Produtos";
+    let selectedSubcategory = "Todas";
+    let searchQuery = "";
+    let cart = [];
+
+    const normalizeKey = (str) =>
+      String(str || "")
+        .normalize("NFD")
+        .replace(/[̀-ͯ]/g, "")
+        .toLowerCase()
+        .trim();
+
+    function mapMainCategory(rawCategory, rawSubs) {
+      const norm = normalizeKey(rawCategory);
+      const subsNorm = normalizeKey(rawSubs);
+      if (norm.includes("papelaria")) return "Papelaria Fofa";
+      if (norm.includes("presente") || norm.includes("casa") || norm.includes("vela")) return "Presentes Rápidos";
+      if (norm.includes("beleza") || norm.includes("cuidado") || subsNorm.includes("maquiagem") || subsNorm.includes("sabonete")) return "Beleza e Cuidados";
+      if (norm.includes("eletronic")) return "Eletrônicos";
+      return "Papelaria Fofa";
+    }
+
+    const formatBRL = (value) =>
+      Number(value || 0).toLocaleString("pt-BR", {
+        style: "currency",
+        currency: "BRL"
+      });
+
+    function parsePrice(raw) {
+      if (typeof raw === "number") return raw;
+      const cleaned = String(raw || "0")
+        .replace(/[^\d,.-]/g, "")
+        .replace(/\./g, "")
+        .replace(",", ".");
+      return parseFloat(cleaned) || 0;
+    }
+
+    function parseVariacoes(raw) {
+      if (typeof raw === "number") return [];
+      const str = String(raw || "").trim();
+      if (!str || /^\d+([.,]\d+)?$/.test(str)) return [];
+
+      const colonIdx = str.indexOf(":");
+      if (colonIdx > -1) {
+        const prefix = str.slice(0, colonIdx).trim();
+        const items = str
+          .slice(colonIdx + 1)
+          .split(",")
+          .map((s) => s.trim())
+          .filter((s) => s && !/^\d+([.,]\d+)?$/.test(s));
+        return items.map((opt) => `${prefix}: ${opt}`);
+      }
+
+      return str
+        .split(",")
+        .map((s) => s.trim())
+        .filter((s) => s && !/^\d+([.,]\d+)?$/.test(s));
+    }
+
+    function parseExtraImages(raw) {
+      return String(raw || "")
+        .split("|")
+        .map((u) => u.replace(/\s+/g, "").trim())
+        .filter((u) => /^https?:\/\//i.test(u));
+    }
+
+    function parseGvizJson(text) {
+      const start = text.indexOf("{");
+      const end = text.lastIndexOf("}");
+      return JSON.parse(text.slice(start, end + 1));
+    }
+
+    function optimizeImageUrl(url) {
+      const clean = String(url || "").trim();
+      if (!clean) return LOGO_URL;
+      if (clean.includes("static.wixstatic.com/media/") && !clean.includes("/v1/")) {
+        const fileName = clean.split("/media/")[1].split("?")[0];
+        return `https://static.wixstatic.com/media/${fileName}/v1/fill/w_420,h_420,al_c,q_80,usm_0.66_1.00_0.01,enc_webp/${fileName}`;
+      }
+      return clean;
+    }
+
+    function fetchWithTimeout(url, timeoutMs = 4500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+    }
+
+    function applyConfig(cfgMap) {
+      if (!cfgMap) return;
+      if (cfgMap.nome_loja) {
+        CONFIG.nomeLoja = cfgMap.nome_loja;
+        document.getElementById("storeTitle").textContent = cfgMap.nome_loja;
+      }
+      if (cfgMap.whatsapp) {
+        CONFIG.whatsapp = cfgMap.whatsapp.replace(/\D/g, "");
+      }
+    }
+
+    function restoreCache() {
+      try {
+        const raw = localStorage.getItem(CACHE_KEY);
+        if (!raw) return false;
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed.produtos) && parsed.produtos.length > 0) {
+          PRODUTOS = parsed.produtos;
+        }
+        if (parsed.config) {
+          applyConfig(parsed.config);
+        }
+        return Boolean(parsed.timestamp && Date.now() - parsed.timestamp < CACHE_TTL_MS);
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function saveCache(produtos, config) {
+      try {
+        localStorage.setItem(
+          CACHE_KEY,
+          JSON.stringify({
+            timestamp: Date.now(),
+            produtos,
+            config
+          })
+        );
+      } catch (e) {
+        // Ignora erro caso o navegador bloqueie armazenamento local
+      }
+    }
+
+    async function loadDataFromSheet() {
+      restoreCache();
+      renderCategories();
+      renderSubcategories();
+      renderProducts();
+
+      try {
+        const [prodRes, cfgRes] = await Promise.all([
+          fetchWithTimeout(PRODUTOS_URL, 4500),
+          fetchWithTimeout(CONFIG_URL, 4500).catch(() => null)
+        ]);
+
+        if (!prodRes || !prodRes.ok) return;
+
+        const prodText = await prodRes.text();
+        const prodJson = parseGvizJson(prodText);
+        const rows = prodJson.table.rows || [];
+
+        const liveProducts = rows
+          .map((r) => {
+            const c = r.c || [];
+            const cell = (idx) => (c[idx] && c[idx].v !== null ? c[idx].v : "");
+            const id = String(cell(0)).trim();
+            const nome = String(cell(1)).trim();
+            if (!id || !nome || id.toLowerCase() === "id") return null;
+
+            const rawCat = String(cell(2)).trim();
+            const rawSubsStr = String(cell(3)).trim();
+            const categoria = mapMainCategory(rawCat, rawSubsStr);
+            const subcategorias = rawSubsStr
+              .split(",")
+              .map((s) => s.trim())
+              .filter((s) => s && normalizeKey(s) !== normalizeKey(categoria));
+            const preco = parsePrice(c[4] ? (c[4].f || c[4].v) : 0);
+            const variacoes = parseVariacoes(cell(5));
+            const status = String(cell(7)).trim() || "Disponível";
+            const rawImg = String(cell(8)).trim();
+            const imagem_url = /^https?:\/\//i.test(rawImg) ? rawImg : LOGO_URL;
+            const imagens_extras = parseExtraImages(cell(9));
+            const descricao = String(cell(10)).trim();
+
+            return {
+              id,
+              nome,
+              categoria,
+              subcategorias,
+              preco,
+              variacoes,
+              status,
+              imagem_url,
+              imagens_extras,
+              descricao
+            };
+          })
+          .filter(Boolean);
+
+        let cfgMap = null;
+        if (cfgRes && cfgRes.ok) {
+          const cfgText = await cfgRes.text();
+          const cfgJson = parseGvizJson(cfgText);
+          const cfgRows = cfgJson.table.rows || [];
+          cfgMap = {};
+          cfgRows.forEach((r) => {
+            const c = r.c || [];
+            const k = c[0] && c[0].v ? String(c[0].v).trim() : "";
+            const v = c[1] && c[1].v ? String(c[1].v).trim() : "";
+            if (k) cfgMap[k] = v;
+          });
+          applyConfig(cfgMap);
+        }
+
+        if (liveProducts.length > 0) {
+          PRODUTOS = liveProducts;
+          saveCache(liveProducts, cfgMap);
+          renderCategories();
+          renderSubcategories();
+          renderProducts();
+        }
+      } catch (err) {
+        // Mantem os produtos do cache ou fallback se houver demora/falha de rede
+      }
+    }
+
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = "";
+      MAIN_CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `cat-btn ${selectedCategory === cat ? "active" : ""}`;
+        btn.textContent = cat;
+        btn.onclick = () => {
+          selectedCategory = cat;
+          selectedSubcategory = "Todas";
+          renderCategories();
+          renderSubcategories();
+          renderProducts();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function getSubcategoriesForCategory(category) {
+      if (category === "Todos os Produtos") return [];
+      const set = new Set(DEFAULT_SUBCATEGORIES[category] || []);
+      PRODUTOS.filter((p) => p.categoria === category).forEach((p) => {
+        (p.subcategorias || []).forEach((sub) => {
+          if (sub && normalizeKey(sub) !== normalizeKey(category)) {
+            set.add(sub);
+          }
+        });
+      });
+      return Array.from(set);
+    }
+
+    function renderSubcategories() {
+      const bar = document.getElementById("subcategoryBar");
+      bar.innerHTML = "";
+      const subs = getSubcategoriesForCategory(selectedCategory);
+      if (subs.length === 0) return;
+
+      ["Todas", ...subs].forEach((sub) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = `sub-btn ${selectedSubcategory === sub ? "active" : ""}`;
+        btn.textContent = sub;
+        btn.onclick = () => {
+          selectedSubcategory = sub;
+          renderSubcategories();
+          renderProducts();
+        };
+        bar.appendChild(btn);
+      });
+    }
+
+    function matchesFilter(item) {
+      const matchesCat =
+        selectedCategory === "Todos os Produtos" || item.categoria === selectedCategory;
+      if (!matchesCat) return false;
+
+      const matchesSub =
+        selectedSubcategory === "Todas" ||
+        (item.subcategorias || []).some(
+          (s) => normalizeKey(s) === normalizeKey(selectedSubcategory)
+        );
+      if (!matchesSub) return false;
+
+      if (!searchQuery.trim()) return true;
+
+      const q = normalizeKey(searchQuery);
+      return (
+        normalizeKey(item.nome).includes(q) ||
+        normalizeKey(item.categoria).includes(q) ||
+        (item.subcategorias || []).some((s) => normalizeKey(s).includes(q)) ||
+        normalizeKey(item.descricao || "").includes(q) ||
+        (item.variacoes || []).some((v) => normalizeKey(v).includes(q))
+      );
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const filtered = PRODUTOS.filter(matchesFilter);
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; color: var(--muted);">Nenhum item encontrado para esse filtro.</p>`;
+        return;
+      }
+
+      grid.innerHTML = filtered
+        .map((item, idx) => {
+          const isOut = item.status.toLowerCase() === "esgotado";
+          const cleanSubs = (item.subcategorias || []).filter(
+            (s) => normalizeKey(s) !== normalizeKey(item.categoria)
+          );
+          const subLabel = cleanSubs.length ? ` • ${cleanSubs[0]}` : "";
+          const totalPhotos = 1 + (item.imagens_extras ? item.imagens_extras.length : 0);
+          const photoBadge =
+            totalPhotos > 1
+              ? `<span class="photo-count-badge">+${totalPhotos - 1} foto${totalPhotos > 2 ? "s" : ""}</span>`
+              : "";
+          const variantsText =
+            item.variacoes && item.variacoes.length
+              ? `<div class="card-variants">${item.variacoes.join(" • ")}</div>`
+              : "";
+          const descText = item.descricao
+            ? `<p class="card-desc">${item.descricao}</p>`
+            : "";
+          const cardImg = optimizeImageUrl(item.imagem_url);
+          const loadingAttr = idx < 6 ? 'fetchpriority="high"' : 'loading="lazy"';
+
+          return `
+            <article class="card">
+              <div>
+                <div class="card-img-wrap" onclick="openProductModal('${item.id}')">
+                  <img src="${cardImg}" onerror="this.onerror=null; this.src='${item.imagem_url}';" alt="${item.nome}" decoding="async" ${loadingAttr} />
+                  ${photoBadge}
+                </div>
+                <div class="card-body">
+                  <span class="card-cat">${item.categoria}${subLabel}</span>
+                  <h2 class="card-title">${item.nome}</h2>
+                  ${descText}
+                  ${variantsText}
+                </div>
+              </div>
+              <div class="card-footer">
+                <span class="price">${formatBRL(item.preco)}</span>
+                ${
+                  isOut
+                    ? `<span class="badge-out">Esgotado</span>`
+                    : `<button class="add-btn" type="button" onclick="openProductModal('${item.id}')">Adicionar</button>`
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    window.openProductModal = function (productId) {
+      const item = PRODUTOS.find((p) => p.id === productId);
+      if (!item) return;
+
+      const modal = document.getElementById("productModal");
+      const title = document.getElementById("modalTitle");
+      const body = document.getElementById("modalBody");
+
+      title.textContent = item.nome;
+
+      const allImages = [item.imagem_url, ...(item.imagens_extras || [])].filter(Boolean);
+      const availableVariants = (item.variacoes || []).filter(
+        (v) => !v.toLowerCase().includes("esgotado")
+      );
+
+      const thumbsHtml =
+        allImages.length > 1
+          ? `<div class="gallery-thumbs">
+              ${allImages
+                .map(
+                  (src, i) =>
+                    `<img src="${optimizeImageUrl(src)}" onerror="this.onerror=null; this.src='${src}';" class="${i === 0 ? "active" : ""}" onclick="document.getElementById('modalMainImg').src='${src}'" alt="Foto ${i + 1}" />`
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      const variantSelectHtml =
+        availableVariants.length > 0
+          ? `
+            <div class="field-group">
+              <label for="variantChoice">Escolha uma opção</label>
+              <select id="variantChoice">
+                ${availableVariants.map((v) => `<option value="${v}">${v}</option>`).join("")}
+              </select>
+            </div>
+          `
+          : "";
+
+      body.innerHTML = `
+        <div style="text-align: center; margin-bottom: 12px;">
+          <img id="modalMainImg" src="${allImages[0]}" alt="${item.nome}" style="max-height: 240px; max-width: 100%; border-radius: 12px; object-fit: contain;" />
+          ${thumbsHtml}
+        </div>
+        <p style="font-size: 0.85rem; color: var(--accent-dark); font-weight: 700;">${item.categoria}</p>
+        <p style="font-size: 1.15rem; font-weight: 800; margin: 6px 0;">${formatBRL(item.preco)}</p>
+        ${item.descricao ? `<p style="font-size: 0.9rem; color: var(--muted); margin-bottom: 10px;">${item.descricao}</p>` : ""}
+        ${variantSelectHtml}
+        <button class="add-btn" style="width: 100%; padding: 11px; margin-top: 8px;" type="button" id="confirmAddBtn">
+          Colocar na sacolinha
+        </button>
+      `;
+
+      document.getElementById("confirmAddBtn").onclick = () => {
+        const chosenVariant = document.getElementById("variantChoice")?.value || "";
+        addToCart(item, chosenVariant);
+        modal.classList.remove("open");
+      };
+
+      modal.classList.add("open");
+    };
+
+    function addToCart(product, variant) {
+      const key = `${product.id}__${variant}`;
+      const existing = cart.find((c) => c.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        cart.push({
+          key,
+          id: product.id,
+          nome: product.nome,
+          preco: product.preco,
+          variacao: variant,
+          qty: 1
+        });
+      }
+      updateCartUI();
+    }
+
+    function changeQty(key, delta) {
+      const idx = cart.findIndex((c) => c.key === key);
+      if (idx === -1) return;
+      cart[idx].qty += delta;
+      if (cart[idx].qty <= 0) {
+        cart.splice(idx, 1);
+      }
+      updateCartUI();
+      renderCartModal();
+    }
+
+    function updateCartUI() {
+      const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+      document.getElementById("cartCount").textContent = totalQty;
+    }
+
+    function renderCartModal() {
+      const list = document.getElementById("cartItemsList");
+      if (cart.length === 0) {
+        list.innerHTML = `<p style="color: var(--muted); padding: 12px 0;">Sua sacolinha está vazia.</p>`;
+      } else {
+        list.innerHTML = cart
+          .map(
+            (item) => `
+            <div class="cart-item">
+              <div>
+                <strong>${item.nome}</strong>
+                ${item.variacao ? `<div style="font-size: 0.78rem; color: var(--muted);">${item.variacao}</div>` : ""}
+                <div style="font-size: 0.84rem; color: var(--accent-dark); font-weight: 700;">
+                  ${formatBRL(item.preco * item.qty)}
+                </div>
+              </div>
+              <div class="qty-controls">
+                <button class="qty-btn" type="button" onclick="changeQty('${item.key}', -1)">-</button>
+                <span>${item.qty}</span>
+                <button class="qty-btn" type="button" onclick="changeQty('${item.key}', 1)">+</button>
+              </div>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      const subtotal = cart.reduce((acc, item) => acc + item.preco * item.qty, 0);
+      const [, feeStr] = document.getElementById("deliverySelect").value.split("|");
+      const fee = Number(feeStr || 0);
+      const total = subtotal + fee;
+
+      document.getElementById("cartSubtotal").textContent = formatBRL(subtotal);
+      document.getElementById("cartDeliveryFee").textContent = formatBRL(fee);
+      document.getElementById("cartTotal").textContent = formatBRL(total);
+    }
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      renderProducts();
+    });
+
+    document.getElementById("openCartBtn").addEventListener("click", () => {
+      renderCartModal();
+      document.getElementById("cartModal").classList.add("open");
+    });
+
+    document.getElementById("closeProductModal").addEventListener("click", () => {
+      document.getElementById("productModal").classList.remove("open");
+    });
+
+    document.getElementById("closeCartModal").addEventListener("click", () => {
+      document.getElementById("cartModal").classList.remove("open");
+    });
+
+    document.getElementById("deliverySelect").addEventListener("change", renderCartModal);
+
+    document.getElementById("sendWhatsappBtn").addEventListener("click", () => {
+      if (cart.length === 0) return;
+
+      const customerName = document.getElementById("customerName").value.trim();
+      const [deliveryLabel, feeStr] = document.getElementById("deliverySelect").value.split("|");
+      const fee = Number(feeStr || 0);
+      const subtotal = cart.reduce((acc, item) => acc + item.preco * item.qty, 0);
+      const total = subtotal + fee;
+
+      const lines = [
+        `Olá *${CONFIG.nomeLoja}*! Gostaria de fazer um pedido:`,
+        customerName ? `Cliente: *${customerName}*` : "",
+        "",
+        "*Itens:*",
+        ...cart.map(
+          (i) =>
+            `• ${i.qty}x ${i.nome}${i.variacao ? ` (${i.variacao})` : ""} — ${formatBRL(i.preco * i.qty)}`
+        ),
+        "",
+        `Subtotal: ${formatBRL(subtotal)}`,
+        `Opção: ${deliveryLabel}`,
+        `*Total: ${formatBRL(total)}*`
+      ].filter(Boolean);
+
+      const url = `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(lines.join("
+"))}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    loadDataFromSheet();
+  </script>
+</body>
+</html>
